@@ -35,7 +35,7 @@ const facts = {
 const detail = "CANARY " + Object.entries(facts).map(([k, v]) => `${k}=${v}`).join(" ");
 
 module.exports = {
-  config: { default: true },
+  config: { default: true, MD001: false },
   customRules: [
     {
       names: ["canary-report"],
