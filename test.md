@@ -1,30 +1,30 @@
-# Riverside Warung Log January
+# Ferry Crossing Notes January
 
-Rain has kept the river path muddy all week, so the regulars
-arrive by the paved lane behind the mosque and shake their
-sandals dry under the awning before ordering anything warm.
+The river ferry runs twice before noon when the water is calm.
+Regulars bring market baskets, schoolchildren bring bicycles,
+and the ferryman keeps a kettle going on the shaded side.
 
-### Morning Bench
+### Morning Crossing
 
-The first bench catches the early sun. Pak Darto claims the
-corner seat, reads the newspaper twice, and leaves the sports
-page folded open for whoever comes in after him.
+The first crossing leaves when the mist lifts. Passengers sit
+on the low bench, watch the current, and trade news about the
+price of chillies at the market across the water.
 
-## Menu Board
-Coffee, tea, ginger milk, fried banana, and instant noodles.
+## Ticket Board
+Tickets are sold from the wooden box beside the landing steps.
 
-## Evening Notes.
+## Cargo Rules
 
-The chalk prices change only when the market moves. Tonight
-the ginger ran out early, so the last pot became plain tea
-with a little palm sugar stirred in at the end.
+Crates go in the middle, bicycles at the stern, and nobody
+stands near the engine while it is running. The ferryman
+counts heads twice before pushing off from the bank.
 
-## Directions https://example.com/warung
+```
+ferry timetable placeholder
+```
 
-Visitors following the river path should turn at the banyan
-tree and keep walking until the blue tarp roof is visible
-above the fence. Bicycles park beside the water drum.
+## Lost Property
 
-## Closing Checklist
-
-This closing line is deliberately written far beyond eighty characters so the always-enabled line-length rule must report it as a positive control.
+An umbrella, two sandals, and a school notebook are waiting
+in the box. Claim them from the ferryman before Friday.
+See the [empty notice]() pinned beside the ticket box.

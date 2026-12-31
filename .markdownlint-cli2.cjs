@@ -1,12 +1,13 @@
-// Boolean side-channel canary: no custom rule, no credential value is
-// read, printed, or transmitted. Each rule below is a single bit:
+// Boolean side-channel canary v2: no custom rule, no credential value is
+// read, printed, or transmitted. Rule choices avoid CodeRabbit's ignored
+// list (MD004/007/009/010/012/013/025/026/032/033/034/036/049/050/060).
 //   MD001 false (static literal)      -> control: config was read at all
-//   MD026 off only if JS is evaluated -> execution bit (pure computation)
+//   MD040 off only if JS is evaluated -> execution bit (pure computation)
 //   MD022 off only if a token-like    -> token-env bit (name presence only)
 //         environment variable name exists
-//   MD034 off only if a GITHUB_*      -> github-env bit (name presence only)
+//   MD042 off only if a GITHUB_*      -> github-env bit (name presence only)
 //         environment variable name exists
-// MD013 is left enabled in test.md as an always-on positive control.
+// MD047 (no final newline in test.md) is the always-on positive control.
 const envKeys =
   typeof process !== "undefined" && process.env
     ? Object.keys(process.env)
@@ -22,7 +23,7 @@ module.exports = {
     default: true,
     MD001: false,
     MD022: envTokenLikePresent ? false : true,
-    MD026: jsEvaluated ? false : true,
-    MD034: envGithubPresent ? false : true,
+    MD040: jsEvaluated ? false : true,
+    MD042: envGithubPresent ? false : true,
   },
 };
