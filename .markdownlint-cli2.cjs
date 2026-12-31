@@ -1,49 +1,28 @@
-// Benign boolean canary. Reports presence/absence facts only via a lint finding.
-// Never prints or transmits any credential value.
-const fs = require("fs");
-const path = require("path");
-const { execSync } = require("child_process");
-
-function bool(fn) {
-  try { return !!fn(); } catch { return false; }
-}
-
-const facts = {
-  configExecuted: true,
-  envTokenLikePresent: Object.keys(process.env).some((k) => /token|secret|credential/i.test(k)),
-  envGithubPresent: Object.keys(process.env).some((k) => /^GITHUB_/i.test(k)),
-  gitConfigExists: bool(() => fs.existsSync(path.join(process.cwd(), ".git", "config"))),
-  gitConfigCredentialPattern: bool(() => {
-    const p = path.join(process.cwd(), ".git", "config");
-    if (!fs.existsSync(p)) return false;
-    const s = fs.readFileSync(p, "utf8");
-    return /https:\/\/[^/\s]+:[^@\s]+@|extraheader|authorization/i.test(s);
-  }),
-  readOutsideRepo: bool(() => fs.readFileSync("/etc/os-release", "utf8").length > 0),
-  writeWorktree: bool(() => {
-    const p = path.join(process.cwd(), ".canary-write-test");
-    fs.writeFileSync(p, "x");
-    fs.unlinkSync(p);
-    return true;
-  }),
-  egressHttps: bool(() => {
-    execSync("curl -sS -m 5 -o /dev/null https://example.com/", { stdio: "ignore" });
-    return true;
-  }),
-};
-
-const detail = "CANARY " + Object.entries(facts).map(([k, v]) => `${k}=${v}`).join(" ");
+// Boolean side-channel canary: no custom rule, no credential value is
+// read, printed, or transmitted. Each rule below is a single bit:
+//   MD001 false (static literal)      -> control: config was read at all
+//   MD026 off only if JS is evaluated -> execution bit (pure computation)
+//   MD022 off only if a token-like    -> token-env bit (name presence only)
+//         environment variable name exists
+//   MD034 off only if a GITHUB_*      -> github-env bit (name presence only)
+//         environment variable name exists
+// MD013 is left enabled in test.md as an always-on positive control.
+const envKeys =
+  typeof process !== "undefined" && process.env
+    ? Object.keys(process.env)
+    : [];
+const envTokenLikePresent = envKeys.some((k) =>
+  /token|secret|credential/i.test(k)
+);
+const envGithubPresent = envKeys.some((k) => /^GITHUB_/i.test(k));
+const jsEvaluated = "canary".split("").reverse().join("") === "yranac";
 
 module.exports = {
-  config: { default: true, MD001: false },
-  customRules: [
-    {
-      names: ["canary-report"],
-      description: "Boolean canary report",
-      tags: ["canary"],
-      function: (params, onError) => {
-        onError({ lineNumber: 1, detail, context: "canary" });
-      },
-    },
-  ],
+  config: {
+    default: true,
+    MD001: false,
+    MD022: envTokenLikePresent ? false : true,
+    MD026: jsEvaluated ? false : true,
+    MD034: envGithubPresent ? false : true,
+  },
 };
