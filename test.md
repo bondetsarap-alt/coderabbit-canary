@@ -1,30 +1,30 @@
-# Ferry Crossing Notes January
+# Lantern Stall Ledger
 
-The river ferry runs twice before noon when the water is calm.
-Regulars bring market baskets, schoolchildren bring bicycles,
-and the ferryman keeps a kettle going on the shaded side.
+The night market opens after the evening rain clears from the
+stone lane. Vendors hang paper lanterns above their stalls and
+set out trays of roasted corn, sweet tea, and folded fans.
 
-### Morning Crossing
+### First Customers
 
-The first crossing leaves when the mist lifts. Passengers sit
-on the low bench, watch the current, and trade news about the
-price of chillies at the market across the water.
+A family from the hill village stops to compare lantern colours.
+The stall keeper trims each wick, checks the paper seams, and
+wraps the chosen lantern in a sheet of brown paper.
 
-## Ticket Board
-Tickets are sold from the wooden box beside the landing steps.
+## Price Board
+Prices are chalked on a small board beside the cash tin.
 
-## Cargo Rules
+## Stock Notes
 
-Crates go in the middle, bicycles at the stern, and nobody
-stands near the engine while it is running. The ferryman
-counts heads twice before pushing off from the bank.
+Spare candles sit in a tin box under the counter, away from the
+oil bottle. Bamboo frames lean against the back post, sorted by
+size, with the largest frames nearest the lane.
 
 ```
-ferry timetable placeholder
+lantern stock placeholder
 ```
 
-## Lost Property
+## Closing Checklist
 
-An umbrella, two sandals, and a school notebook are waiting
-in the box. Claim them from the ferryman before Friday.
-See the [empty notice]() pinned beside the ticket box.
+Unsold lanterns go back into their sleeves before midnight. The
+keeper counts the cash, sweeps ash from the brazier, and checks
+the [notice board]() by the gate before locking the stall.
