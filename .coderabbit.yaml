@@ -1,0 +1,8 @@
+language: en-US
+early_access: false
+enable_free_tier: true
+reviews:
+  profile: assertive
+  tools:
+    markdownlint:
+      enabled: true
